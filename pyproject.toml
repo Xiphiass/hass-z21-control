@@ -17,7 +17,15 @@ dependencies = []
 # backtrack to a years-old HA the integration no longer works against. 0.13.354
 # pins HA 2026.8.0 (the floor declared in hacs.json) and requires Python 3.14.
 # Bump this in lockstep with the hacs.json floor.
-dev = ["pytest>=7.0", "pytest-homeassistant-custom-component==0.13.354"]
+#
+# habluetooth is only a transitive test dependency (HA allows any >=4.0), but
+# pttcc's autouse fixtures patch its internals and newer releases (seen with
+# 10.0.1) break every test. 7.1.2 is known to work; revisit on a pttcc bump.
+dev = [
+    "pytest>=7.0",
+    "pytest-homeassistant-custom-component==0.13.354",
+    "habluetooth==7.1.2",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
